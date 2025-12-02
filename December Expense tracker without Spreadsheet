@@ -1,0 +1,106 @@
+import calendar
+
+year = 2025
+month = 12
+
+monthly_income = 7500
+monthly_savings_goal = 1000
+
+def update_income(new_income):
+    """Update the monthly income."""
+    global monthly_income
+    monthly_income = new_income
+    print(f"Income updated to ${monthly_income:.2f}")
+
+def update_savings_goal(new_goal):
+    """Update the monthly savings goal."""
+    global monthly_savings_goal
+    monthly_savings_goal = new_goal
+    print(f"Savings goal updated to ${monthly_savings_goal:.2f}")
+
+def add_expense(item, category, amount, date):
+    """Add a new expense entry."""
+    expenses.append({
+        "item": item,
+        "category": category,
+        "amount": amount,
+        "date": date
+    })
+    print(f"Added expense: {item} (${amount}) on {date}")
+
+def update_expense(item_name, new_amount=None, new_date=None, new_category=None):
+    """Update an existing expense by item name."""
+    for e in expenses:
+        if e["item"].lower() == item_name.lower():
+            if new_amount is not None:
+                e["amount"] = new_amount
+            if new_date is not None:
+                e["date"] = new_date
+            if new_category is not None:
+                e["category"] = new_category
+            print(f"Updated expense: {item_name}")
+            return
+    print(f"Expense not found: {item_name}")
+
+def remove_expense(item_name):
+    """Remove an expense by item name."""
+    global expenses
+    before = len(expenses)
+    expenses = [e for e in expenses if e["item"].lower() != item_name.lower()]
+    after = len(expenses)
+    
+    if before == after:
+        print(f"No expense found to remove: {item_name}")
+    else:
+        print(f"Removed expense: {item_name}")
+
+def find_expense(item_name):
+    """Search for an expense by item name."""
+    matches = [e for e in expenses if e["item"].lower() == item_name.lower()]
+    return matches
+
+expenses = [
+    {"item": "Rent", "category": "Housing", "amount": 1500, "date": f"{year}-{month:02d}-01"},
+    {"item": "Health Insurance", "category": "Health", "amount": 75, "date": f"{year}-{month:02d}-01"},
+    {"item": "Car Note + Insurance", "category": "Transportation", "amount": 600, "date": f"{year}-{month:02d}-05"},
+    {"item": "Groceries (Week 1)", "category": "Groceries", "amount": 100, "date": f"{year}-{month:02d}-07"},
+    {"item": "Groceries (Week 2)", "category": "Groceries", "amount": 100, "date": f"{year}-{month:02d}-14"},
+    {"item": "Internet", "category": "Utilities", "amount": 65, "date": f"{year}-{month:02d}-18"},
+    {"item": "Disney+", "category": "Entertainment", "amount": 13.60, "date": f"{year}-{month:02d}-19"},
+    {"item": "Groceries (Week 3)", "category": "Groceries", "amount": 100, "date": f"{year}-{month:02d}-21"},
+    {"item": "Netflix", "category": "Entertainment", "amount": 8.65, "date": f"{year}-{month:02d}-27"},
+    {"item": "Groceries (Week 4)", "category": "Groceries", "amount": 100, "date": f"{year}-{month:02d}-28"},
+    {"item": "Holiday Expenses", "category": "Holiday", "amount": 350, "date": f"{year}-{month:02d}-29"},
+]
+
+month_name = calendar.month_name[month]
+print(f"\n========== {month_name.upper()} {year} ==========")
+print(calendar.month(year, month))
+print(f"Monthly Income: ${monthly_income:.2f}\n")
+
+print("--- Expense List ---")
+for e in expenses:
+    print(f"{e['date']} | {e['item']} (${e['amount']:.2f}) - {e['category']}")
+
+total_expenses = sum(e["amount"] for e in expenses)
+remaining_income = monthly_income - total_expenses
+
+if remaining_income >= monthly_savings_goal:
+    savings = monthly_savings_goal
+    remaining_income -= savings
+else:
+    savings = max(0, remaining_income)
+    remaining_income = 0
+
+category_totals = {}
+for e in expenses:
+    category_totals[e["category"]] = category_totals.get(e["category"], 0) + e["amount"]
+
+print("\n--- Category Totals ---")
+for category, amount in category_totals.items():
+    print(f"{category}: ${amount:.2f}")
+
+print("\n--- Monthly Summary ---")
+print(f"Total Expenses: ${total_expenses:.2f}")
+print(f"Savings Added: ${savings:.2f}")
+print(f"Remaining Balance: ${remaining_income:.2f}")
